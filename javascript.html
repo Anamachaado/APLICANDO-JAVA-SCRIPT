@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Calculadora Simples</title>
+ <style>
+   body {
+     font-family: Arial, sans-serif;
+     text-align: center;
+     margin-top: 50px;
+     transition: background-color 0.3s;
+   }
+   input, button {
+     padding: 8px;
+     margin: 5px;
+     font-size: 16px;
+   }
+   #resultado {
+     margin-top: 20px;
+     font-size: 20px;
+     font-weight: bold;
+   }
+
+   footer{
+    background-color: #000000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    margin-top: 700px;
+    height: 13px;
+
+   }
+ </style>
+</head>
+<body>
+ <h1>Calculadora Simples</h1>
+ <input type="number" id="num1" placeholder="Digite o 1º número">
+ <input type="number" id="num2" placeholder="Digite o 2º número">
+ <br>
+ <button onclick="somar()">Somar</button>
+ <button onclick="subtrair()">Subtrair</button>
+ <button onclick="multiplicar()">Multiplicar</button>
+ <button onclick="dividir()">Dividir</button>
+ <p id="resultado">Resultado: </p>
+
+ <script>
+   function getNumeros() {
+     const n1 = parseFloat(document.getElementById("num1").value);
+     const n2 = parseFloat(document.getElementById("num2").value);
+     return [n1, n2];
+   }
+
+   function somar() {
+     const [n1, n2] = getNumeros();
+     document.getElementById("resultado").textContent = "Resultado: " + (n1 + n2);
+     document.body.style.backgroundColor = "lightgreen";
+   }
+
+   function subtrair() {
+     const [n1, n2] = getNumeros();
+     document.getElementById("resultado").textContent = "Resultado: " + (n1 - n2);
+     document.body.style.backgroundColor = "lightblue";
+   }
+
+   function multiplicar() {
+     const [n1, n2] = getNumeros();
+     document.getElementById("resultado").textContent = "Resultado: " + (n1 * n2);
+     document.body.style.backgroundColor = "orange";
+   }
+
+   function dividir() {
+     const [n1, n2] = getNumeros();
+     if (n2 === 0) {
+       alert("Não é possível dividir por zero!");
+       return;
+     }
+     document.getElementById("resultado").textContent = "Resultado: " + (n1 / n2);
+     document.body.style.backgroundColor = "violet";
+   }
+ </script>
+
+ <footer>
+  <p> Ana Luíza Ferreira e Jenyfer O. Monteiro </p>
+ </footer>
+</body>
+</html>
